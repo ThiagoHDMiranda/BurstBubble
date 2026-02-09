@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Margarine&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./loading.js" defer></script>
+    <!-- <script src="./index.js" onload="loadingScreen()" defer></script>
+    <script src="./options.js" onload="loadingScreen()" defer></script>
+    <script src="./menu.js" onload="loadingScreen()" defer></script>
+    <script src="./playPause.js" onload="loadingScreen()" defer></script>
+    <script src="./setInterval.js" onload="loadingScreen()" defer></script>
+    <script src="./setTimeOut.js" onload="loadingScreen()" defer></script>
+    <script src="./bubble.js" onload="loadingScreen()" defer></script>
+    <script src="./createBubble.js" onload="loadingScreen()" defer></script> -->
+    <title>Burst Bubble</title>
+  </head>
+  <style></style>
+  <body id="body" class="flex-center">
+    <!-- <div id="tst" class="absolute">Teste</div> -->
+    <div id="screen" class="flex-center absolute">
+      <img
+        src="./Images/bg-image.png"
+        alt=""
+        id="bg-image"
+        oncontextmenu="return false;"
+      />
+      <div id="borders" class="absolute">
+        <div id="left-top" class="border-side bc-gray zindex3"></div>
+        <div id="left-bottom" class="border-side bc-gray zindex3"></div>
+        <div id="top-left" class="border-top bc-gray zindex3"></div>
+        <div id="top-right" class="border-top bc-gray zindex3"></div>
+        <div id="right-top" class="border-side bc-gray zindex3"></div>
+        <div id="right-bottom" class="border-side bc-gray zindex3"></div>
+
+        <div id="left-top-white" class="border-side bc-white zindex4"></div>
+        <div id="left-bottom-white" class="border-side bc-white zindex4"></div>
+        <div id="top-left-white" class="border-top bc-white zindex4"></div>
+        <div id="top-right-white" class="border-top bc-white zindex4"></div>
+        <div id="right-top-white" class="border-side bc-white zindex4"></div>
+        <div id="right-bottom-white" class="border-side bc-white zindex4"></div>
+      </div>
+      <div id="menu" class="flex-center absolute">
+        <div id="load-screen" class="flex-center absolute appear">
+          <div id="loading">
+            <span>Loading</span>
+          </div>
+          <div id="load-bar" class="load-style">
+            <div id="load-progress" class="load-style"></div>
+          </div>
+          <span class="hide">Click anywhere or press any key to continue.</span>
+        </div>
+        <div id="game-name" class="flex-center absolute disappear-top">
+          <img
+            src="./Images/burst-bubble-img.png"
+            alt=""
+            id="burst-bubble-img"
+            oncontextmenu="return false;"
+          />
+        </div>
+        <div id="menu-screen" class="flex-center absolute disappear">
+          <span class="bubble-button bg-green border-green">
+            <button id="new-game-btn" class="menu-button">New game</button>
+          </span>
+          <span class="bubble-button bg-yellow border-yellow hide">
+            <button id="continue-btn" class="menu-button">Continue</button>
+          </span>
+          <span class="bubble-button bg-blue border-blue">
+            <button id="options-btn" class="menu-button">Options</button>
+          </span>
+          <span class="bubble-button bg-cyan border-cyan">
+            <button
+              id="how-to-play-btn"
+              class="menu-button"
+              onfocus="return false;"
+            >
+              How to play
+            </button>
+          </span>
+          <span class="bubble-button bg-red border-red hide">
+            <button id="back-from-end-game-btn" class="menu-button">
+              Menu
+            </button>
+          </span>
+        </div>
+        <div id="options-screen" class="flex-center absolute disappear">
+          <div id="game-difficulty" class="caption-options">
+            <span>Difficulty</span>
+            <div id="difficulty-options">
+              <span>Easy</span>
+              <span>Normal</span>
+              <span>Hard</span>
+              <span>Impossible</span>
+              <div id="difficulty-chosen">
+                <div></div>
+              </div>
+            </div>
+          </div>
+          <div id="game-sounds" class="caption-options">
+            <span>Sounds</span>
+            <div class="range-options">
+              <div id="sounds-range" class="range-line">
+                <div id="sounds-point" class="range-point"></div>
+              </div>
+              <div class="range-control">
+                <span id="increase-sound-volume" class="flex-center btn-volume"
+                  >+</span
+                >
+                <span id="decrease-sound-volume" class="flex-center btn-volume"
+                  >-</span
+                >
+              </div>
+              <div id="sounds-label" class="flex-center range-label">8</div>
+            </div>
+          </div>
+          <div id="game-music" class="caption-options">
+            <span>Music</span>
+            <div class="range-options">
+              <div id="music-range" class="range-line">
+                <div id="music-point" class="range-point"></div>
+              </div>
+              <div class="range-control">
+                <span id="increase-music-volume" class="flex-center btn-volume"
+                  >+</span
+                >
+                <span id="decrease-music-volume" class="flex-center btn-volume"
+                  >-</span
+                >
+              </div>
+              <div id="music-label" class="flex-center range-label">8</div>
+            </div>
+          </div>
+          <div id="back-menu-btn">
+            <span class="bubble-button bg-red">
+              <button id="back-from-options-btn" class="menu-button">
+                Menu
+              </button>
+            </span>
+          </div>
+        </div>
+        <div id="how-to-play-screen" class="flex-center absolute disappear">
+          <div id="align-how-to-play" class="flex-center">
+            <div id="normal-bubbles">
+              <table>
+                <caption>
+                  Normal bubbles
+                </caption>
+                <thead>
+                  <tr>
+                    <th>Bubble</th>
+                    <th>Color bubble</th>
+                    <th>Points bubble</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <div class="htp-bubble bg-white"></div>
+                    </td>
+                    <td>White</td>
+                    <td>10</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="htp-bubble bg-red"></div>
+                    </td>
+                    <td>Red</td>
+                    <td>20</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="htp-bubble bg-green"></div>
+                    </td>
+                    <td>Green</td>
+                    <td>30</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="htp-bubble bg-blue"></div>
+                    </td>
+                    <td>Blue</td>
+                    <td>40</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="htp-bubble bg-cyan"></div>
+                    </td>
+                    <td>Light blue</td>
+                    <td>50</td>
+                  </tr>
+                </tbody>
+              </table>
+              <span class="bubble-button bg-red">
+                <button id="back-from-how-to-play-btn" class="menu-button">
+                  Menu
+                </button>
+              </span>
+            </div>
+            <div id="special-bubbles" class="flex-center">
+              <table>
+                <caption>
+                  Special bubbles
+                </caption>
+                <thead>
+                  <tr>
+                    <th>Bubble</th>
+                    <th>Color bubble</th>
+                    <th>Points bubble</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <div class="htp-bubble bg-black"></div>
+                    </td>
+                    <td>Black</td>
+                    <td>Each child bubble is worth 60 points</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="htp-bubble bg-pink"></div>
+                    </td>
+                    <td>Pink</td>
+                    <td>Pauses time for a while</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="htp-bubble bg-yellow"></div>
+                    </td>
+                    <td>Yellow</td>
+                    <td>
+                      Generates an explosion and all the bubbles are burst
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div id="result-game-screen" class="flex-center absolute disappear-top">
+          <div id="result-game"></div>
+        </div>
+      </div>
+      <div id="game" class="flex-center absolute">
+        <div id="pause-game-btn">| |</div>
+        <!-- <div id="bubbles-fall" class="flex-center"></div> -->
+      </div>
+    </div>
+  </body>
+  <script>
+    // const loadScreen = document.getElementById("load-screen");
+    // const loadProgress = document.getElementById("load-progress");
+
+    // let load = 0;
+    // let dotsCount = 1;
+    // let dotsText;
+
+    // const addDots = setInterval(() => {
+    //   if (dotsCount > 3) {
+    //     dotsCount = 0;
+    //   }
+
+    //   dotsText = ".".repeat(dotsCount);
+    //   document.body.style.setProperty("--dots", `'${dotsText}'`);
+    //   dotsCount++;
+    // }, 500);
+
+    // function loadingScreen() {
+    //   load += 100 / 7;
+
+    //   loadProgress.style.width = load + "%";
+
+    //   if (load > 95) {
+    //     setTimeout(() => {
+    //       clearInterval(addDots);
+    //       hideUnhideScreens(loadScreen, menuScreen);
+    //       unhideGameName();
+    //     }, 500);
+    //   }
+    // }
+  </script>
+</html>

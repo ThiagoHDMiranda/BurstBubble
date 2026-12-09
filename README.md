@@ -6,6 +6,10 @@
 
 **Burst Bubble** is a browser arcade game built with plain HTML, CSS, and JavaScript. Bubbles fall from the top of the screen — click them to burst them and score points before they reach the bottom. If a single bubble touches the ground line, the game is over and your final score is shown.
 
+## Play online
+
+**[▶ Play Burst Bubble](https://thiagohdmiranda.github.io/BurstBubble/)** — hosted on GitHub Pages.
+
 ## Screenshots
 
 | Main menu | Gameplay |
